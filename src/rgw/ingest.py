@@ -1,5 +1,5 @@
 """Maildir -> canonical documents. Works on the CMU Enron layout and on the synthetic corpus."""
-import email, hashlib, math, random, re
+import email, hashlib, math, os, random, re
 from collections import Counter
 from datetime import timezone
 from email.utils import parsedate_to_datetime, getaddresses
@@ -10,15 +10,27 @@ DEPARTMENTS = ["finance", "legal", "trading", "operations"]
 LEVELS = {1: "internal", 2: "confidential", 3: "restricted"}
 STOP = set("the and for you your with that this from have are was were will not but all can has had our out any its they their please would about there been which more when what".split())
 
+def mail_files(box: Path):
+    """Every file in a mailbox, in the same order on every system. Enron files are named '1.', '2.' and so on.
+    Windows drops a final dot unless the path starts with \\\\?\\, and it sorts names without regard to case."""
+    root = os.path.abspath(box); out = []
+    if os.name == "nt": root = "\\\\?\\" + root
+    for folder, _, names in os.walk(root):
+        for n in names:
+            parts = [p for p in folder[len(root):].split(os.sep) if p] + [n.replace("\uf02e", ".")]
+            if parts[-1].isdigit(): parts[-1] += "."             # dot lost while unpacking
+            out.append((parts, os.path.join(folder, n)))
+    return [path for _, path in sorted(out)]
+
 def read(source: Path, mailboxes: int, limit: int, seed: int):
     """Pick mailboxes and messages with a seed, parse them, and count every rejected record."""
-    r = random.Random(seed); boxes = sorted(p for p in source.iterdir() if p.is_dir())
-    boxes = sorted(r.sample(boxes, min(mailboxes, len(boxes))))
-    files = [(b.name, f) for b in boxes for f in sorted(b.rglob("*")) if f.is_file()]
+    r = random.Random(seed); boxes = sorted((p for p in source.iterdir() if p.is_dir()), key=lambda p: p.name)
+    boxes = sorted(r.sample(boxes, min(mailboxes, len(boxes))), key=lambda p: p.name)
+    files = [(b.name, f) for b in boxes for f in mail_files(b)]
     r.shuffle(files); rows, seen_id, seen_text, n = [], set(), set(), Counter()
     for box, f in files:
         if len(rows) >= limit: break
-        n["input"] += 1; raw = f.read_bytes()
+        n["input"] += 1; raw = open(f, "rb").read()
         try: text = raw.decode("utf-8")
         except UnicodeDecodeError: text = raw.decode("latin-1"); n["decoded_latin1"] += 1
         m = email.message_from_string(text); mid = (m["Message-ID"] or "").strip()
