@@ -1,0 +1,38 @@
+{
+ "corpus": "enron",
+ "counts": {
+  "input": 5532,
+  "duplicate_text": 526,
+  "rejected_date_range": 6,
+  "stored": 5000
+ },
+ "mailboxes": 20,
+ "department_docs": {
+  "trading": 1566,
+  "finance": 1321,
+  "operations": 1199,
+  "legal": 914
+ },
+ "classification_docs": {
+  "1": 3005,
+  "2": 1493,
+  "3": 502
+ },
+ "words_per_doc_median": 110.0,
+ "masked": {
+  "phone": 2431,
+  "name": 9337,
+  "email": 16326,
+  "national_id": 3
+ },
+ "k": {
+  "k_exact_date": 1,
+  "k_month": 1,
+  "k_final": 5,
+  "level": "month",
+  "dates_suppressed": 246
+ },
+ "distinct_keywords": 12735,
+ "storage_overhead": 1.66,
+ "prepare_seconds": 8.4
+}

@@ -1,0 +1,44 @@
+{
+ "corpus": "synthetic",
+ "counts": {
+  "input": 5225,
+  "decoded_latin1": 93,
+  "duplicate_text": 200,
+  "rejected_no_id": 12,
+  "rejected_bad_date": 13,
+  "stored": 5000
+ },
+ "mailboxes": 20,
+ "department_docs": {
+  "finance": 1264,
+  "legal": 1255,
+  "operations": 1254,
+  "trading": 1227
+ },
+ "classification_docs": {
+  "1": 3005,
+  "2": 1493,
+  "3": 502
+ },
+ "words_per_doc_median": 58.0,
+ "masked": {
+  "email": 1718,
+  "name": 2938,
+  "phone": 1215
+ },
+ "k": {
+  "k_exact_date": 1,
+  "k_month": 1,
+  "k_final": 5,
+  "level": "month",
+  "dates_suppressed": 138
+ },
+ "distinct_keywords": 76,
+ "storage_overhead": 3.55,
+ "prepare_seconds": 3.8,
+ "masking_check": {
+  "planted": 6631,
+  "residual": 760,
+  "residual_header_people_or_patterns": 0
+ }
+}
