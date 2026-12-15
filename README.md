@@ -30,4 +30,5 @@ Not built yet: M1, M2, key rotation (E3), outage injection, data-subject request
 
 ## AI assistance
 
-The code in this repository was generated with Claude (Anthropic, Opus 5.5) from the design in Assignment 1. Reviewed by: [name, date after review].
+Claude (Anthropic, Opus 5.5) was used to assist with code generation from the design in Assignment 1. 
+Reviewed by: [Yan Bin, 15/12/2026].
